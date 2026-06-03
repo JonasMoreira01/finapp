@@ -18,24 +18,31 @@ async function init() {
     return;
   }
 
-  // Escuta mudanças de sessão (login via magic link, logout)
+  // Troca o token da URL por uma sessão antes de qualquer outra coisa
+  if (window.location.hash.includes('access_token')) {
+    try {
+      const hashParams = new URLSearchParams(window.location.hash.substring(1));
+      const access_token  = hashParams.get('access_token');
+      const refresh_token = hashParams.get('refresh_token');
+      if (access_token && refresh_token) {
+        await db.auth.setSession({ access_token, refresh_token });
+      }
+    } catch(e) {
+      console.error('Erro ao processar token:', e);
+    }
+    history.replaceState(null, '', window.location.pathname);
+  }
+
   db.auth.onAuthStateChange(async (event, session) => {
     APP.usuario = session?.user ?? null;
-
     if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
-      // Limpa o token da URL após login por magic link
-      if (window.location.hash.includes('access_token')) {
-        history.replaceState(null, '', window.location.pathname);
-      }
       await entrarNoApp();
     }
-
     if (event === 'SIGNED_OUT') {
       mostrarTelaLogin();
     }
   });
 
-  // Verifica se já há sessão ativa (reload da página)
   showLoading(true);
   const usuario = await getUsuarioAtual();
   showLoading(false);
