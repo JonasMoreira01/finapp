@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FinApp" />
+  <title>FinApp — Controle Financeiro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Tela de login (auth) ─────────────────────────────────────── -->
+  <div id="tela-auth">
+    <div class="login-card">
+      <div class="login-logo">💸</div>
+      <h1 class="login-titulo">FinApp</h1>
+      <p class="login-sub">Controle seus gastos pelo celular</p>
+
+      <div id="login-form">
+        <div class="form-campo">
+          <label>Seu e-mail</label>
+          <input id="login-email" type="email" inputmode="email"
+                 placeholder="voce@email.com"
+                 onkeydown="if(event.key==='Enter') fazerLogin()" />
+        </div>
+        <button id="login-btn" class="btn-salvar" onclick="fazerLogin()">
+          Enviar link de acesso
+        </button>
+      </div>
+
+      <div id="login-status" class="login-status"></div>
+
+      <p class="login-dica">
+        Você receberá um link por e-mail.<br>Clique nele para entrar — sem senha.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── App shell (só aparece após login) ────────────────────────── -->
+  <div id="app-shell" style="display:none">
+
+    <div id="main-content">
+      <div id="tela-dashboard" class="tela ativa"></div>
+      <div id="tela-historico" class="tela"></div>
+      <div id="tela-config"    class="tela"></div>
+    </div>
+
+    <nav id="navbar">
+      <button class="nav-btn active" data-tela="dashboard">
+        <span class="nav-icon">📊</span>
+        <span>Início</span>
+      </button>
+      <button id="fab" onclick="abrirLancamento()" aria-label="Novo lançamento">+</button>
+      <button class="nav-btn" data-tela="historico">
+        <span class="nav-icon">📋</span>
+        <span>Histórico</span>
+      </button>
+      <button class="nav-btn" data-tela="config">
+        <span class="nav-icon">⚙️</span>
+        <span>Config</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Modal lançamento -->
+  <div id="modal-lancamento"></div>
+
+  <!-- Loading overlay -->
+  <div id="loading">⏳</div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
